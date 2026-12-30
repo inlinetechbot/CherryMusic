@@ -5,7 +5,7 @@
 2. **`opus/plugins/queue.py`**: Fixed `if thumb:` bug (now checks `if _thumb:`) so `THUMB_GEN=False` no longer crashes `/queue`.
 3. **`opus/core/telegram.py`**: Fixed `NoneType` `.split()` / `.startswith()` crashes on Telegram voice notes and unnamed media files; cleans up partial files on cancel.
 4. **`opus/core/mongo.py`**: Fixed `ValueError` in `set_cmd_delete`, `del_blacklist`, `get_assistant`, and fixed inverted logic in `set_play_mode(remove=True)`.
-5. **`config.py`**: Safe `OWNER_ID` parsing (`_parse_int_list`), flexible `COOKIES_URL` support (any HTTP/HTTPS raw cookie link), `CACHE_ID`/`CASH_ID` alias support, and `TURSO_DATABASES` parser.
+5. **`config.py`**: Safe `OWNER_ID` parsing (`_parse_int_list`), flexible `COOKIES_URL` support (any HTTP/HTTPS raw cookie link), and `CACHE_ID`/`CASH_ID` alias support.
 6. **`opus/core/lang.py` & `opus/locales/*.json`**: Added safe `"en"` fallback and synced all 13 locale files so zero `KeyError` crashes occur on non-English groups.
 7. **`opus/plugins/callbacks.py`**: Fixed classic photo vs text player editing (`edit_message_caption` vs `edit_message_text`) and null-safe HTML extraction.
 8. **`opus/plugins/misc.py`**: Added exception handling in `vc_watcher`, non-blocking background preload in `update_timer`, and `24/7` mode awareness.
@@ -27,4 +27,3 @@
 - **Vote Skip (`opus/plugins/voteskip.py`)**: `/vskip` with interactive vote counter.
 - **24/7 Mode & Auto-Resume (`opus/plugins/mode247.py`, `calls.py`)**: `/247` + MongoDB VC state persistence & automatic resume after restarts.
 - **Multi-Platform Resolver (`opus/core/resolver.py`)**: Spotify, Apple Music, SoundCloud & JioSaavn URL resolution.
-- **Turso Cache Wired (`opus/core/cache.py`, `youtube.py`)**: Multi-DB Turso libSQL caching integrated into the download pipeline.

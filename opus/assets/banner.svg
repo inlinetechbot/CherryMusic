@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="CherryMusic v4.0">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12061c"/>
+      <stop offset="50%" stop-color="#220b38"/>
+      <stop offset="100%" stop-color="#3b0a2a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff4da6"/>
+      <stop offset="55%" stop-color="#c77dff"/>
+      <stop offset="100%" stop-color="#ff85c0"/>
+    </linearGradient>
+    <linearGradient id="waveGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ff4da6" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#220b38" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="glow1" cx="20%" cy="25%" r="45%">
+      <stop offset="0%" stop-color="#ff4da6" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#ff4da6" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow2" cx="85%" cy="75%" r="45%">
+      <stop offset="0%" stop-color="#9d4edd" stop-opacity="0.3"/>
+      <stop offset="100%" stop-color="#9d4edd" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="22" fill="url(#bg)"/>
+  <rect width="1200" height="300" rx="22" fill="url(#glow1)"/>
+  <rect width="1200" height="300" rx="22" fill="url(#glow2)"/>
+  <rect x="2" y="2" width="1196" height="296" rx="20" fill="none" stroke="url(#accent)" stroke-opacity="0.35" stroke-width="2"/>
+
+  <!-- Subtle bottom wave -->
+  <path d="M0,245 C220,205 420,285 640,240 C860,195 1040,270 1200,230 L1200,300 L0,300 Z" fill="url(#waveGrad)"/>
+
+  <!-- Equalizer bars on left -->
+  <g transform="translate(88, 95)">
+    <rect x="0" y="34" width="14" height="72" rx="7" fill="#ff4da6"/>
+    <rect x="24" y="10" width="14" height="96" rx="7" fill="#e066ff"/>
+    <rect x="48" y="24" width="14" height="82" rx="7" fill="#c77dff"/>
+    <rect x="72" y="0" width="14" height="106" rx="7" fill="#ff4da6"/>
+    <rect x="96" y="28" width="14" height="78" rx="7" fill="#ff85c0"/>
+  </g>
+
+  <!-- Title -->
+  <text x="242" y="138" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="66" font-weight="800" fill="#ffffff" letter-spacing="1">
+    Cherry<tspan fill="url(#accent)">Music</tspan>
+  </text>
+
+  <!-- Version pill -->
+  <rect x="650" y="92" width="88" height="34" rx="17" fill="#ff4da6" fill-opacity="0.18" stroke="#ff4da6" stroke-width="1.5"/>
+  <text x="694" y="114" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="700" fill="#ff85c0">v4.0</text>
+
+  <!-- Subtitle -->
+  <text x="244" y="182" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="22" font-weight="500" fill="#e8d7f1">
+    Next-Gen Telegram Voice &amp; Video Streaming Bot
+  </text>
+
+  <!-- Feature tags -->
+  <g transform="translate(244, 206)" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" font-weight="600">
+    <rect x="0" y="0" width="128" height="30" rx="15" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="64" y="20" text-anchor="middle" fill="#ffd6eb">Bot API 10.5</text>
+
+    <rect x="142" y="0" width="136" height="30" rx="15" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="210" y="20" text-anchor="middle" fill="#e9d8fd">Audio Filters</text>
+
+    <rect x="292" y="0" width="150" height="30" rx="15" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="367" y="20" text-anchor="middle" fill="#ffd6eb">24/7 Auto-Resume</text>
+
+    <rect x="456" y="0" width="158" height="30" rx="15" fill="#ffffff" fill-opacity="0.08" stroke="#ffffff" stroke-opacity="0.18"/>
+    <text x="535" y="20" text-anchor="middle" fill="#e9d8fd">Spotify &amp; YouTube</text>
+  </g>
+</svg>

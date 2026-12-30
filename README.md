@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:ff4da6,50:9d4edd,100:240046&height=210&section=header&text=CherryMusic%20v4.0&fontSize=56&fontColor=ffffff&fontAlignY=38&desc=Next-Gen%20Telegram%20Voice%20%26%20Video%20Streaming%20System&descAlignY=60&descSize=18&animation=fadeIn" width="100%" alt="CherryMusic Banner"/>
+<img src="opus/assets/banner.svg" width="100%" alt="CherryMusic Banner"/>
 
 <br/>
 
@@ -72,7 +72,7 @@ CherryMusic includes a dedicated capability layer ([`_botapi.py`](opus/helpers/_
 
 ---
 
-## 🗄️ 3-Tier Caching Pipeline
+## 🗄️ Multi-Tier Caching Pipeline
 
 ```text
 Request (/play) ─▶ [0] Local Disk (downloads/)
@@ -81,10 +81,7 @@ Request (/play) ─▶ [0] Local Disk (downloads/)
                    [1] Telegram Cache Group (CASH_ID + MongoDB file_id)
                       │ miss
                       ▼
-                   [2] Turso libSQL Multi-DB Cache (Round-Robin + 8s Timeout)
-                      │ miss
-                      ▼
-                   [3] Alone API Race (OPUSDL_URL) ─▶ yt-dlp Fallback (+ Cookies)
+                   [2] Alone API Race (OPUSDL_URL) ─▶ yt-dlp Fallback (+ Cookies)
 ```
 
 ---
@@ -182,8 +179,6 @@ CASH_ID=-1001234567890
 OPUSDL_URL=https://www.riteshyt.in
 OPUSDL_KEY=your_api_key
 COOKIES_URL=https://batbin.me/raw/your_cookies
-TURSO_URL_1=https://your-db.turso.io
-TURSO_TOKEN_1=your_turso_token
 
 # Optional Features
 AUTO_RESUME=True
@@ -251,7 +246,7 @@ Licensed under the **MIT License** — see [`LICENSE`](LICENSE) for full details
 
 <div align="center">
 
-<img src="https://capsule-render.vercel.app/api?type=waving&color=0:240046,50:9d4edd,100:ff4da6&height=110&section=footer" width="100%" alt="CherryMusic Footer"/>
+<img src="opus/assets/footer.svg" width="100%" alt="CherryMusic Footer"/>
 
 **Built with ❤️ for Telegram Communities** — ⭐ Star the repository if CherryMusic powers your group!
 

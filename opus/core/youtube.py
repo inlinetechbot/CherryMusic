@@ -13,7 +13,7 @@ from py_yt import Playlist, VideosSearch
 from pyrogram.enums import MessageEntityType
 from pyrogram.types import Message
 
-from opus import app, config, db, logger, turso
+from opus import app, config, db, logger
 from opus.core import resolver
 from opus.helpers import Track, utils
 
@@ -759,17 +759,6 @@ class YouTube:
         if cached:
             return cached
 
-        # Step 1b: Turso libSQL cache (agar TURSO_DATABASES configured ho)
-        if turso.enabled:
-            t_res = await turso.get(video_id, video)
-            if t_res:
-                ext, data = t_res
-                t_path = await turso.write_to_disk(video_id, ext, data, DOWNLOAD_DIR)
-                if _looks_like_media(t_path):
-                    logger.info(f"[TursoCache] Hit restored to disk: {video_id}")
-                    return t_path
-                _safe_remove(t_path)
-
         # Step 2: Alone API (prefetch + download) -> yt-dlp
         t0 = time.time()
         file = None
@@ -789,12 +778,9 @@ class YouTube:
             if file:
                 logger.info(f"[SPEED] yt-dlp se download: {time.time() - t1:.1f}s")
 
-        # Step 3: cache group + Turso cache (background, playback nahi rokta)
+        # Step 3: cache group me cache (background, playback nahi rokta)
         if file:
             asyncio.create_task(self.cache_put(video_id, file, video))
-            if turso.enabled:
-                ext = file.rsplit(".", 1)[-1] if "." in file else ("mp4" if video else "mp3")
-                asyncio.create_task(turso.save(video_id, file, ext, video))
         else:
             logger.error(f"Download fail (API + yt-dlp dono): {video_id}")
         return file

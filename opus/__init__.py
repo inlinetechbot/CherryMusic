@@ -46,9 +46,6 @@ userbot = Userbot()
 from opus.core.mongo import MongoDB
 db = MongoDB()
 
-from opus.core.cache import TursoCache
-turso = TursoCache()
-
 from opus.core.lang import Language
 lang = Language()
 
@@ -76,7 +73,6 @@ async def stop() -> None:
 
     await app.exit()
     await userbot.exit()
-    await turso.close()
     await db.close()
     await thumb.close()
 

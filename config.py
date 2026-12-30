@@ -1,4 +1,3 @@
-import json
 from os import getenv
 from dotenv import load_dotenv
 
@@ -13,35 +12,6 @@ def _parse_int_list(raw: str) -> list[int]:
         if part.lstrip("-").isdigit():
             ids.append(int(part))
     return ids
-
-
-def _parse_turso_databases() -> list[dict]:
-    """Load Turso databases from TURSO_DATABASES JSON or TURSO_URL(_N)/TURSO_TOKEN(_N)."""
-    raw_json = getenv("TURSO_DATABASES", "").strip()
-    if raw_json:
-        try:
-            parsed = json.loads(raw_json)
-            if isinstance(parsed, list):
-                return [
-                    {"url": d["url"].strip(), "token": d["token"].strip()}
-                    for d in parsed
-                    if isinstance(d, dict) and d.get("url") and d.get("token")
-                ]
-        except Exception:
-            pass
-
-    dbs = []
-    base_url = getenv("TURSO_URL", "").strip()
-    base_tok = getenv("TURSO_TOKEN", "").strip()
-    if base_url and base_tok:
-        dbs.append({"url": base_url, "token": base_tok})
-
-    for i in range(1, 10):
-        u = getenv(f"TURSO_URL_{i}", "").strip()
-        t = getenv(f"TURSO_TOKEN_{i}", "").strip()
-        if u and t:
-            dbs.append({"url": u, "token": t})
-    return dbs
 
 
 class Config:
@@ -100,7 +70,6 @@ class Config:
         self.START_IMG = getenv("START_IMG", "").split()
         self.START_VIDEO = getenv("START_VIDEO", "").split()
         self.CASH_ID = int(getenv("CASH_ID", 0) or getenv("CACHE_ID", 0) or 0)
-        self.TURSO_DATABASES = _parse_turso_databases()
 
     def check(self):
         missing = [
