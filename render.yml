@@ -1,0 +1,35 @@
+services:
+  - type: worker
+    name: cherrymusic
+    runtime: python
+    repo: https://github.com/inlinetechbot/CherryMusic
+    branch: main
+    buildCommand: |
+      pip install uv
+      uv lock --upgrade-package yt-dlp --upgrade-package kurigram
+      uv sync
+    startCommand: uv run python3 -m opus
+    envVars:
+      - key: API_ID
+        sync: false
+
+      - key: API_HASH
+        sync: false
+
+      - key: BOT_TOKEN
+        sync: false
+
+      - key: OWNER_ID
+        sync: false
+
+      - key: LOGGER_ID
+        sync: false
+
+      - key: MONGO_URL
+        sync: false
+
+      - key: SESSION
+        sync: false
+
+      - key: PYTHON_VERSION
+        value: "3.12.0"
